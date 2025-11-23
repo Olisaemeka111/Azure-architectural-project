@@ -1,0 +1,5 @@
+"Folder","File","Error"
+"Downloads","C:\Users\olisa\Downloads\___AWS AZURE GCP Cloud_Engineer_revised-compress0_compressed (1).docx","Couldn't open source. The process cannot access the file because it is being used by another process."
+"Documents","C:\Users\olisa\Documents\My Videos","Couldn't open source. Access is denied. See --backup flag if you need to read all files regardless of their permissions"
+"Documents","C:\Users\olisa\Documents\My Pictures","Couldn't open source. CreateFile \\?\C:\Users\olisa\Documents\My Pictures: The system cannot find the file specified."
+"Documents","C:\Users\olisa\Documents\My Music","Couldn't open source. Access is denied. See --backup flag if you need to read all files regardless of their permissions"

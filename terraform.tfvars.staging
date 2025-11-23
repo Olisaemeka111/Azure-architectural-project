@@ -1,0 +1,56 @@
+# Staging Environment Configuration
+# Purpose: Pre-production environment that mirrors production setup
+
+# Project Configuration
+project_name = "ha-multiregion-staging"
+
+# Regions (Use paired regions like production)
+primary_region   = "East US"
+secondary_region = "Central US"  # Paired with East US
+
+# Network Configuration - Primary Region
+primary_vnet_address_space = ["10.20.0.0/16"]
+primary_web_subnet         = "10.20.1.0/24"
+primary_business_subnet    = "10.20.2.0/24"
+primary_data_subnet        = "10.20.3.0/24"
+primary_bastion_subnet     = "10.20.4.0/26"
+primary_ad_subnet          = "10.20.5.0/24"
+
+# Network Configuration - Secondary Region
+secondary_vnet_address_space = ["10.21.0.0/16"]
+secondary_web_subnet         = "10.21.1.0/24"
+secondary_business_subnet    = "10.21.2.0/24"
+secondary_data_subnet        = "10.21.3.0/24"
+secondary_bastion_subnet     = "10.21.4.0/26"
+secondary_ad_subnet          = "10.21.5.0/24"
+
+# VM Sizes - Medium tier for staging
+web_tier_vm_size      = "Standard_D2s_v3"   # 2 vCPU, 8GB RAM
+business_tier_vm_size = "Standard_D2s_v3"   # 2 vCPU, 8GB RAM
+sql_vm_size           = "Standard_E4s_v3"   # 4 vCPU, 32GB RAM
+ad_vm_size            = "Standard_D2s_v3"   # 2 vCPU, 8GB RAM
+
+# Credentials (Use environment variables in actual deployment!)
+admin_username = "azureadmin"
+# Set these via environment variables:
+# $env:TF_VAR_admin_password = "StagingPassword123!"
+# $env:TF_VAR_sql_admin_password = "StagingSQLPassword123!"
+
+# Active Directory
+domain_name = "staging.contoso.local"
+
+# Tags
+tags = {
+  Environment = "Staging"
+  ManagedBy   = "Terraform"
+  Project     = "Multi-Region HA Architecture"
+  CostCenter  = "IT-Staging"
+  AutoShutdown = "Weekends"
+  Owner       = "qa-team@company.com"
+  ProdMirror  = "Yes"
+}
+
+# Note: Staging should mirror production as closely as possible
+# Consider auto-shutdown during non-business hours
+# Estimated monthly cost: ~$2,000-2,500
+

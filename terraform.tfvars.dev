@@ -1,0 +1,65 @@
+# Development Environment Configuration
+# Purpose: Cost-optimized, single region for development and testing
+
+# Project Configuration
+project_name = "ha-multiregion-dev"
+
+# Regions (Different regions to use separate vCPU quotas)
+primary_region   = "East US"
+secondary_region = "West US 2"
+
+# Network Configuration - Primary Region
+primary_vnet_address_space = ["10.10.0.0/16"]
+primary_web_subnet         = "10.10.1.0/24"
+primary_business_subnet    = "10.10.2.0/24"
+primary_data_subnet        = "10.10.3.0/24"
+primary_bastion_subnet     = "10.10.4.0/26"
+primary_ad_subnet          = "10.10.5.0/24"
+
+# Network Configuration - Secondary Region (Same as primary for dev)
+secondary_vnet_address_space = ["10.11.0.0/16"]
+secondary_web_subnet         = "10.11.1.0/24"
+secondary_business_subnet    = "10.11.2.0/24"
+secondary_data_subnet        = "10.11.3.0/24"
+secondary_bastion_subnet     = "10.11.4.0/26"
+secondary_ad_subnet          = "10.11.5.0/24"
+
+# VM Counts - MINIMAL to fit within 10 vCPU quota per region
+web_tier_vm_count      = 1  # Reduced from 3 to 1
+business_tier_vm_count = 1  # Reduced from 3 to 1
+
+# VM Sizes - Smallest possible for development
+web_tier_vm_size      = "Standard_B1s"     # 1 vCPU, 1GB RAM - Smallest
+business_tier_vm_size = "Standard_B1s"     # 1 vCPU, 1GB RAM - Smallest
+sql_vm_size           = "Standard_B2s"     # 2 vCPU, 4GB RAM - Need for SQL
+ad_vm_size            = "Standard_B1s"     # 1 vCPU, 1GB RAM - Smallest
+
+# Credentials (Use environment variables in actual deployment!)
+admin_username = "azureadmin"
+# Set these via environment variables:
+# $env:TF_VAR_admin_password = "DevPassword123!"
+# $env:TF_VAR_sql_admin_password = "DevSQLPassword123!"
+
+# Active Directory
+domain_name = "dev.contoso.local"
+
+# Tags
+tags = {
+  Environment = "Development"
+  ManagedBy   = "Terraform"
+  Project     = "Multi-Region HA Architecture"
+  CostCenter  = "IT-Dev"
+  AutoShutdown = "Yes"
+  Owner       = "dev-team@company.com"
+}
+
+# vCPU Usage Per Region (within 10 vCPU free tier quota):
+# Web: 1 VM x 1 vCPU = 1 vCPU
+# Business: 1 VM x 1 vCPU = 1 vCPU
+# SQL: 2 VMs x 2 vCPU = 4 vCPUs (need 2 for Always On)
+# AD: 2 VMs x 1 vCPU = 2 vCPUs (need 2 for domain)
+# TOTAL PER REGION: 8 vCPUs (fits in 10 vCPU quota!)
+#
+# Note: Using different regions (East US & West US 2) so each has separate 10 vCPU quota
+# Estimated monthly cost: ~$150-200 (much cheaper with smaller VMs!)
+

@@ -1,0 +1,16 @@
+﻿[
+    {
+        "Folder":  "Downloads",
+        "Files":  1543,
+        "SizeGB":  2.73,
+        "Duration":  "5m 57s",
+        "Status":  "Failed"
+    },
+    {
+        "Folder":  "Documents",
+        "Files":  0,
+        "SizeGB":  0,
+        "Duration":  "0m 13s",
+        "Status":  "Failed"
+    }
+]

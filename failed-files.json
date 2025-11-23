@@ -1,0 +1,22 @@
+﻿[
+    {
+        "Folder":  "Downloads",
+        "File":  "C:\\Users\\olisa\\Downloads\\___AWS AZURE GCP Cloud_Engineer_revised-compress0_compressed (1).docx",
+        "Error":  "Couldn\u0027t open source. The process cannot access the file because it is being used by another process."
+    },
+    {
+        "Folder":  "Documents",
+        "File":  "C:\\Users\\olisa\\Documents\\My Videos",
+        "Error":  "Couldn\u0027t open source. Access is denied. See --backup flag if you need to read all files regardless of their permissions"
+    },
+    {
+        "Folder":  "Documents",
+        "File":  "C:\\Users\\olisa\\Documents\\My Pictures",
+        "Error":  "Couldn\u0027t open source. CreateFile \\\\?\\C:\\Users\\olisa\\Documents\\My Pictures: The system cannot find the file specified."
+    },
+    {
+        "Folder":  "Documents",
+        "File":  "C:\\Users\\olisa\\Documents\\My Music",
+        "Error":  "Couldn\u0027t open source. Access is denied. See --backup flag if you need to read all files regardless of their permissions"
+    }
+]

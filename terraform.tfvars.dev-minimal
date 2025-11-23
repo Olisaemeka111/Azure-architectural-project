@@ -1,0 +1,53 @@
+# Development Environment - MINIMAL Configuration
+# Fits within free tier quota (10 vCPU cores limit)
+
+project_name = "ha-multiregion-dev"
+
+# Use DIFFERENT regions to avoid quota issues
+primary_region   = "East US"
+secondary_region = "West US 2"  # Different region to use separate quota
+
+# Network Configuration - Primary Region
+primary_vnet_address_space = ["10.10.0.0/16"]
+primary_web_subnet         = "10.10.1.0/24"
+primary_business_subnet    = "10.10.2.0/24"
+primary_data_subnet        = "10.10.3.0/24"
+primary_bastion_subnet     = "10.10.4.0/26"
+primary_ad_subnet          = "10.10.5.0/24"
+
+# Network Configuration - Secondary Region
+secondary_vnet_address_space = ["10.11.0.0/16"]
+secondary_web_subnet         = "10.11.1.0/24"
+secondary_business_subnet    = "10.11.2.0/24"
+secondary_data_subnet        = "10.11.3.0/24"
+secondary_bastion_subnet     = "10.11.4.0/26"
+secondary_ad_subnet          = "10.11.5.0/24"
+
+# VM Sizes - Minimal for development
+web_tier_vm_size      = "Standard_B1s"     # 1 vCPU, 1GB RAM - Smallest
+business_tier_vm_size = "Standard_B1s"     # 1 vCPU, 1GB RAM
+sql_vm_size           = "Standard_B2s"     # 2 vCPU, 4GB RAM
+ad_vm_size            = "Standard_B1s"     # 1 vCPU, 1GB RAM
+
+# Credentials
+admin_username = "azureadmin"
+
+# Active Directory
+domain_name = "dev.contoso.local"
+
+# Tags
+tags = {
+  Environment = "Development"
+  ManagedBy   = "Terraform"
+  Project     = "Multi-Region HA Architecture - Minimal"
+  CostCenter  = "IT-Dev"
+  AutoShutdown = "Yes"
+  Owner       = "dev-team@company.com"
+  Note        = "Minimal config to fit free tier quota"
+}
+
+# Estimated vCPU usage:
+# Primary: 3 web (3) + 3 biz (3) + 2 sql (4) + 2 ad (2) = 12 vCPUs
+# Secondary: 3 web (3) + 3 biz (3) + 2 sql (4) + 2 ad (2) = 12 vCPUs
+# BUT using different regions so each has separate 10 core quota
+
