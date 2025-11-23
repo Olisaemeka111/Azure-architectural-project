@@ -1,0 +1,6 @@
+{
+  "storageAccountName": "<YOUR_STORAGE_ACCOUNT_NAME>",
+  "containerName": "<YOUR_CONTAINER_NAME>",
+  "accessKey": "<REPLACE_WITH_YOUR_KEY_OR_LEAVE_EMPTY>",
+  "notes": "DO NOT store real secrets in this file in the repository. Use this example as a template only."
+}
